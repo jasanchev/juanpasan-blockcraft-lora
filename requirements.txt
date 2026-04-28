@@ -1,0 +1,32 @@
+# ============================================================================
+# requirements.txt — Dependencias fijas para entrenamiento LoRA en Colab Free
+# ============================================================================
+# Probado en Google Colab Free (GPU T4) — Abril 2026
+# Python 3.10 · CUDA 12.1
+# ============================================================================
+
+# --- Core ML stack ---
+torch==2.3.1
+torchvision==0.18.1
+
+# --- Hugging Face ecosystem ---
+diffusers==0.30.3
+transformers==4.44.2
+accelerate==0.33.0
+peft==0.12.0
+huggingface_hub==0.24.7
+safetensors==0.4.5
+
+# --- Optimizaciones de memoria ---
+bitsandbytes==0.43.3
+xformers==0.0.27
+
+# --- Procesamiento de imágenes ---
+Pillow==10.4.0
+
+# --- Utilidades ---
+tomli==2.0.1
+tqdm==4.66.5
+
+# --- Logging opcional (descomenta si quieres usar Weights & Biases) ---
+# wandb==0.17.9

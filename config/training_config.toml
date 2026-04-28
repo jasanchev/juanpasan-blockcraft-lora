@@ -1,0 +1,79 @@
+# ============================================================================
+# training_config.toml
+# ----------------------------------------------------------------------------
+# Configuración centralizada para entrenamiento LoRA del personaje JuanPa.
+# Cambia los hiperparámetros aquí — no edites los scripts de Python.
+# ============================================================================
+
+[project]
+name = "juanpasan-blockcraft-lora"
+version = "1.0.0"
+description = "LoRA para el personaje JuanPa en estilo Minecraft"
+author = "Jaime Sánchez"
+
+# ----------------------------------------------------------------------------
+# Modelo base
+# ----------------------------------------------------------------------------
+# Usamos el mirror oficial de SD 1.5 (el repo runwayml original fue retirado).
+# Alternativa para mayor calidad: "Lykon/DreamShaper"
+[model]
+pretrained_model = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+revision = "main"
+
+# ----------------------------------------------------------------------------
+# Dataset
+# ----------------------------------------------------------------------------
+[dataset]
+instance_data_dir = "data/processed"
+instance_prompt   = "a photo of juanpa style minecraft character"
+resolution        = 512
+center_crop       = true
+random_flip       = false  # NO flip: mantiene asimetrías del personaje
+
+# ----------------------------------------------------------------------------
+# Hiperparámetros de entrenamiento
+# ----------------------------------------------------------------------------
+# Ajustados para GPU T4 de Colab Free (16 GB VRAM).
+[training]
+output_dir                  = "output"
+seed                        = 42
+train_batch_size            = 1
+gradient_accumulation_steps = 4
+max_train_steps             = 1000
+checkpointing_steps         = 500
+learning_rate               = 1e-4
+lr_scheduler                = "constant"
+lr_warmup_steps             = 0
+mixed_precision             = "fp16"
+gradient_checkpointing      = true
+use_8bit_adam               = true
+enable_xformers             = true
+train_text_encoder          = false  # T4 no aguanta TE + UNet con batch>1
+
+# ----------------------------------------------------------------------------
+# Configuración LoRA
+# ----------------------------------------------------------------------------
+# rank=8, alpha=16: balance estándar entre fidelidad y peso del archivo.
+[lora]
+rank  = 8
+alpha = 16
+
+# ----------------------------------------------------------------------------
+# Validación durante el entrenamiento
+# ----------------------------------------------------------------------------
+# Genera imágenes de muestra cada N pasos para monitorear el progreso.
+[validation]
+validation_prompt = "a photo of juanpa style minecraft character holding a diamond sword"
+num_validation_images = 4
+validation_steps      = 250
+
+# ----------------------------------------------------------------------------
+# Inferencia (uso post-entrenamiento)
+# ----------------------------------------------------------------------------
+[inference]
+default_prompt          = "juanpa style minecraft character, exploring a cave, cinematic lighting"
+negative_prompt         = "blurry, low quality, distorted, ugly, deformed, extra limbs"
+guidance_scale          = 7.5
+num_inference_steps     = 30
+default_width           = 512
+default_height          = 512

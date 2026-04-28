@@ -1,0 +1,41 @@
+# ============================================================================
+# .gitattributes — Normalización de terminadores de línea
+# ----------------------------------------------------------------------------
+# Garantiza que los archivos de código tengan terminadores LF (Linux/Colab)
+# aunque se editen en Windows. Esto evita errores al ejecutar en Colab.
+# ============================================================================
+
+# Por defecto: detectar automáticamente si un archivo es texto
+* text=auto
+
+# --- Archivos de código y configuración: SIEMPRE LF ---
+*.py     text eol=lf
+*.sh     text eol=lf
+*.toml   text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.json   text eol=lf
+*.md     text eol=lf
+*.ipynb  text eol=lf
+*.txt    text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+
+# --- Archivos de Windows que SÍ usan CRLF ---
+*.bat    text eol=crlf
+*.ps1    text eol=crlf
+
+# --- Archivos binarios (Git NO debe tocarlos) ---
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.webp        binary
+*.gif         binary
+*.bmp         binary
+*.safetensors binary
+*.ckpt        binary
+*.pt          binary
+*.pth         binary
+*.bin         binary
+*.zip         binary
+*.tar.gz      binary
